@@ -1,0 +1,9 @@
+{%- comment -%}
+  The paper's full figure on a project page, from the `figure` block in the project's front matter.
+  The width limit keeps tall figures at 480px high.
+{%- endcomment -%}
+{%- assign figure = page.figure -%}
+<figure class="project-figure">
+<div class="figure-panel"><img src="{{ figure.image | relative_url }}" width="{{ figure.width }}" height="{{ figure.height }}" style="max-width: {{ figure.width | times: 480 | divided_by: figure.height }}px" alt="{{ figure.alt | escape }}" data-zoomable></div>
+<figcaption class="caption">{{ figure.caption }}</figcaption>
+</figure>

@@ -1,0 +1,23 @@
+---
+---
+{% comment %} One paper's links on its project page. Used by project.liquid as a jekyll-scholar template. {% endcomment %}
+{% if entry.key == page.journal_paper %}
+  {% if entry.doi %}
+    <a href="https://doi.org/{{ entry.doi }}"><i class="ai ai-doi" aria-hidden="true"></i> Journal version</a>
+  {% endif %}
+{% else %}
+  {% if entry.pdf %}
+    <a href="{% if entry.pdf contains '://' %}{{ entry.pdf }}{% else %}{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}{% endif %}"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Paper</a>
+  {% elsif entry.doi %}
+    <a href="https://doi.org/{{ entry.doi }}"><i class="ai ai-doi" aria-hidden="true"></i> Paper</a>
+  {% endif %}
+  {% if entry.code %}
+    <a href="{{ entry.code }}"><i class="fa-solid fa-code" aria-hidden="true"></i> Code</a>
+  {% endif %}
+  {% if entry.slides %}
+    <a href="{% if entry.slides contains '://' %}{{ entry.slides }}{% else %}{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}{% endif %}"><i class="fa-solid fa-note-sticky" aria-hidden="true"></i> Slides</a>
+  {% endif %}
+  {% if entry.video %}
+    <a href="{{ entry.video }}"><i class="fa-solid fa-file-video" aria-hidden="true"></i> Video</a>
+  {% endif %}
+{% endif %}

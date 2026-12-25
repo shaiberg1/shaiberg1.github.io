@@ -35,6 +35,16 @@ html[data-theme="dark"] {
   }
 }
 
+/* --- Experience page: grey for dates and award details, readable on both backgrounds --- */
+.timeline,
+.awards-grid {
+  --muted-text: #666;
+}
+
+html[data-theme="dark"] :is(.timeline, .awards-grid) {
+  --muted-text: #aaa;
+}
+
 /* --- Career timeline (experience page) --- */
 .timeline {
   position: relative;
@@ -157,7 +167,7 @@ html[data-theme="dark"] {
     .tl-date {
       margin-left: auto;
       font-size: 0.85rem;
-      color: var(--global-text-color-light);
+      color: var(--muted-text);
       white-space: nowrap;
     }
   }
@@ -195,7 +205,7 @@ html[data-theme="dark"] {
     }
     .tl-date {
       font-size: 0.85rem;
-      color: var(--global-text-color-light);
+      color: var(--muted-text);
     }
     .tl-note {
       font-size: 0.9rem;
@@ -240,13 +250,13 @@ html[data-theme="dark"] {
   }
   .aw-org {
     font-weight: 400;
-    color: var(--global-text-color-light);
+    color: var(--muted-text);
   }
   .aw-year {
     flex: 0 0 auto;
     margin-left: auto;
     font-size: 0.85rem;
-    color: var(--global-text-color-light);
+    color: var(--muted-text);
     white-space: nowrap;
   }
 }
@@ -254,5 +264,288 @@ html[data-theme="dark"] {
 @media (max-width: 576px) {
   .awards-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* --- Header: name, icons and menu in one row, 57px high; the phone menu takes over when the row gets too narrow --- */
+.navbar.navbar-light {
+  opacity: 1; // solid, so no text shows through the open phone menu
+
+  .navbar-brand.title {
+    margin-right: 0.625rem;
+  }
+
+  .navbar-brand.social {
+    display: flex;
+    margin-right: 0;
+    font-size: 1.375rem;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 29px;
+      height: 40px;
+    }
+  }
+}
+
+@media (min-width: 832px) {
+  .navbar-expand-wide {
+    > .container {
+      flex-wrap: nowrap;
+    }
+
+    .navbar-toggler {
+      display: none;
+    }
+
+    .navbar-collapse {
+      display: flex;
+      flex-basis: auto;
+      width: auto;
+    }
+
+    .navbar-nav {
+      flex-direction: row;
+
+      .nav-link {
+        padding: 0.5rem 0.35rem;
+      }
+    }
+  }
+}
+
+@media (max-width: 831.98px) {
+  .navbar.navbar-expand-wide {
+    padding-right: 15px;
+    padding-left: 15px;
+
+    > .container {
+      padding: 0;
+    }
+
+    .navbar-brand.social a {
+      width: 30px;
+    }
+
+    .navbar-toggler-main {
+      margin-right: -0.75rem; // the bars line up with the text below, the tap area doesn't shrink
+      margin-left: auto;
+    }
+
+    .navbar-collapse-main:not(.show) {
+      display: none;
+    }
+
+    .navbar-collapse-main {
+      max-height: calc(100vh - 57px); // phones held sideways: scroll to the last entries
+      overflow-y: auto;
+      text-align: left;
+    }
+
+    .navbar-menu-list {
+      margin-left: 0;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    #light-toggle {
+      transform: none;
+    }
+  }
+}
+
+@media (max-width: 359.98px) {
+  .navbar.navbar-expand-wide {
+    .navbar-brand.title {
+      font-size: 1.125rem;
+    }
+
+    .navbar-brand.social {
+      font-size: 1.25rem;
+
+      a {
+        width: 24px;
+      }
+    }
+  }
+}
+
+/* --- Homepage: smaller portrait on phones --- */
+@media (max-width: 575.98px) {
+  .profile {
+    width: 140px;
+  }
+}
+
+/* --- Text links on pages made of prose and lists (talks, service, 404) --- */
+.post > article > p > a,
+.post > article > ul > li > a {
+  text-decoration: underline;
+}
+
+/* --- Smaller section headings (talks, service) --- */
+.section-heading {
+  font-size: 1.5rem;
+}
+
+/* --- Publications --- */
+// The headings under the page's hidden h1 keep the size of a page title.
+#papers,
+#patents {
+  font-size: 2.5rem;
+}
+
+// Direct links to an entry or a section stop below the sticky menu bar.
+.publications ol.bibliography > li > .row > div[id],
+#papers,
+#patents {
+  scroll-margin-top: 4.5rem;
+}
+
+.publication-index + .publications {
+  margin-top: 1.25rem;
+}
+
+.publications ol.bibliography li {
+  // Linked titles are blue, the others keep the text color.
+  .title a {
+    color: var(--global-theme-color);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+
+  .author > em {
+    border-bottom: 0;
+    font-weight: 700;
+  }
+
+  // Icon row: each icon sits in a box that's easy to hit; the negative margin keeps the first one aligned.
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: -5px;
+
+    > a:not(.btn),
+    > button.bibtex {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      min-height: 24px;
+    }
+  }
+
+  // The BibTeX control is a real button, styled like the icon links beside it.
+  .links button.bibtex {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: var(--global-theme-color);
+    cursor: pointer;
+  }
+
+  // Keep a collapsed block, and its Copy button, out of the Tab order.
+  .hidden:not(.open) {
+    visibility: hidden;
+  }
+}
+
+.code-display-wrapper:focus-within .copy {
+  opacity: 1;
+}
+
+// Touch screens: larger targets, and no hover to reveal the Copy button.
+@media (hover: none), (pointer: coarse) {
+  .publications ol.bibliography li .links {
+    margin-left: -9px;
+
+    > a:not(.btn),
+    > button.bibtex {
+      min-width: 36px;
+      min-height: 36px;
+    }
+  }
+
+  .publication-index a {
+    display: inline-block;
+    padding: 6px 0;
+  }
+
+  .code-display-wrapper .copy {
+    opacity: 1;
+  }
+}
+
+/* --- Project pictures: the papers' figures have a white background, so they sit on a white panel --- */
+.projects .card-figure {
+  position: relative;
+  aspect-ratio: 2 / 1;
+  border-radius: 0.25rem 0.25rem 0 0;
+  background: #fff;
+
+  img {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    width: calc(100% - 20px);
+    height: calc(100% - 20px);
+    object-fit: contain;
+  }
+}
+
+.project-figure {
+  margin: 1.5rem 0;
+
+  .figure-panel {
+    padding: 12px;
+    border-radius: 0.25rem;
+    background: #fff;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+  }
+}
+
+// An enlarged picture covers the menu bar, on the current theme's background.
+.medium-zoom-overlay,
+.medium-zoom-image--opened {
+  z-index: 1040;
+}
+
+.medium-zoom-overlay {
+  background: var(--global-bg-color) !important;
+}
+
+/* --- Project pages --- */
+.project-back {
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: -1rem 0 1.5rem;
+
+  // jekyll-scholar wraps each paper's links in a one-item list
+  ol.bibliography,
+  li {
+    display: contents;
+  }
+
+  a {
+    white-space: nowrap;
   }
 }

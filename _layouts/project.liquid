@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{% comment %}
+  Project pages. The links come from papers.bib: set `paper` (and `journal_paper`, if there is one)
+  to the BibTeX key in the project's front matter.
+{% endcomment %}
+<div class="post">
+  <div class="post-header">
+    <a class="project-back" href="{{ '/projects/' | relative_url }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> All projects</a>
+    <h1 class="post-title">{{ page.title }}</h1>
+    <p class="post-description">{{ page.description }}</p>
+    {% if page.paper %}
+      <div class="project-links">
+        {% bibliography --template project_links --query @*[key={{page.paper}}] %}
+        {% if page.journal_paper %}
+          {% bibliography --template project_links --query @*[key={{page.journal_paper}}] %}
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  <article>
+    {{ content }}
+  </article>
+</div>

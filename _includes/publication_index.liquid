@@ -1,0 +1,23 @@
+{%- comment -%}
+  Jump links for the publications page, worked out from papers.bib at build time: papers marked
+  "To appear", the two newest years, everything older, and patents. Each link goes to the first
+  paper of its group, so it relies on the file being ordered newest first.
+{%- endcomment -%}
+{%- capture records -%}{% bibliography -f papers --template publication_group %}{%- endcapture -%}
+{%- assign records = records | strip_html | strip_newlines | split: ';' -%}
+{%- assign seen = '' -%}
+{%- assign years = 0 -%}
+<nav class="publication-index" aria-label="Jump to">
+{%- for record in records -%}
+  {%- assign parts = record | strip | split: '|' -%}
+  {%- if parts.size < 2 -%}{%- continue -%}{%- endif -%}
+  {%- assign group = parts[1] | strip -%}
+  {%- if seen contains group -%}{%- continue -%}{%- endif -%}
+  {%- if group != 'Forthcoming' -%}
+    {%- if years == 2 -%}{%- assign group = 'Earlier' -%}{%- else -%}{%- assign years = years | plus: 1 -%}{%- endif -%}
+  {%- endif -%}
+  {%- if seen contains group -%}{%- continue -%}{%- endif -%}
+  {%- assign seen = seen | append: group | append: ' ' -%}
+  <a href="#{{ parts[0] | strip }}">{{ group }}</a> ·{{ ' ' }}
+{%- endfor -%}
+<a href="#patents">Patents</a></nav>

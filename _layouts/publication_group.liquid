@@ -1,0 +1,4 @@
+---
+---
+{% comment %} One "key|group;" record per paper, for _includes/publication_index.liquid. Used as a jekyll-scholar template. {% endcomment %}
+{{ entry.key }}|{% if entry.note contains 'To appear' %}Forthcoming{% else %}{{ entry.year }}{% endif %};
